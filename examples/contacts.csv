@@ -1,0 +1,6 @@
+firstName,lastName,email,phone,organisation,tags
+Ada,Lovelace,ada@example.com,+447911123456,Analytical Society,vip;conference-2026
+Alan,Turing,alan@example.com,+447911234567,GCHQ,speaker
+Grace,Hopper,grace@example.com,+12025551234,US Navy,pioneer
+Tim,Berners-Lee,tim@example.com,,W3C,keynote
+Margaret,Hamilton,margaret@example.com,+16175551234,MIT Apollo,speaker;vip

@@ -1,0 +1,67 @@
+{
+  "name": "reachcraft",
+  "version": "0.1.0",
+  "description": "Contact intelligence and invitation management from the command line",
+  "type": "module",
+  "bin": {
+    "reachcraft": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/ tests/",
+    "lint:fix": "eslint src/ tests/ --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cli",
+    "contacts",
+    "invitations",
+    "events",
+    "rsvp",
+    "consent",
+    "messaging",
+    "privacy"
+  ],
+  "author": "Lakshit Thakur",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lakshitthakur/reachcraft.git"
+  },
+  "homepage": "https://github.com/lakshitthakur/reachcraft#readme",
+  "bugs": {
+    "url": "https://github.com/lakshitthakur/reachcraft/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "nanoid": "^5.0.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.2",
+    "drizzle-kit": "^0.30.4",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,24 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Ada Lovelace
+N:Lovelace;Ada;;;
+EMAIL:ada@example.com
+TEL;TYPE=CELL:+447911123456
+ORG:Analytical Society
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Alan Turing
+N:Turing;Alan;;;
+EMAIL:alan@example.com
+TEL;TYPE=CELL:+447911234567
+ORG:GCHQ
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Grace Hopper
+N:Hopper;Grace;;;
+EMAIL:grace@example.com
+TEL;TYPE=CELL:+12025551234
+ORG:US Navy
+END:VCARD

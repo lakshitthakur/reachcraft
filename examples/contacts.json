@@ -1,0 +1,26 @@
+[
+  {
+    "firstName": "Ada",
+    "lastName": "Lovelace",
+    "email": "ada@example.com",
+    "phone": "+447911123456",
+    "organisation": "Analytical Society",
+    "tags": ["vip", "conference-2026"]
+  },
+  {
+    "firstName": "Alan",
+    "lastName": "Turing",
+    "email": "alan@example.com",
+    "phone": "+447911234567",
+    "organisation": "GCHQ",
+    "tags": ["speaker"]
+  },
+  {
+    "firstName": "Grace",
+    "lastName": "Hopper",
+    "email": "grace@example.com",
+    "phone": "+12025551234",
+    "organisation": "US Navy",
+    "tags": ["pioneer"]
+  }
+]
