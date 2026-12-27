@@ -4,10 +4,34 @@
  * Runs diagnostic checks on the workspace and environment.
  */
 
-import { Command } from 'commander';
-import { existsSync } from 'node:fs';
+import type { Command } from 'commander';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { z } from 'zod';
 import { success, error, warn, info } from '../cli/output.js';
+import { ConsentChannelSchema, DateTimeSchema } from '../utils/validation.js';
+
+const WorkspaceConfigSchema = z.object({
+  version: z.literal(1),
+  name: z.string().trim().min(1),
+  createdAt: DateTimeSchema,
+  timezone: z.string().min(1),
+  defaultChannel: ConsentChannelSchema.nullable(),
+  outputFormat: z.enum(['table', 'json', 'csv']),
+  logLevel: z.enum(['debug', 'info', 'warn', 'error']),
+});
+
+function isValidConfig(path: string): boolean {
+  try {
+    if (!statSync(path).isFile()) return false;
+    const result = WorkspaceConfigSchema.safeParse(JSON.parse(readFileSync(path, 'utf-8')));
+    if (!result.success) return false;
+    new Intl.DateTimeFormat('en', { timeZone: result.data.timezone });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function registerDoctorCommand(program: Command): void {
   program
@@ -46,9 +70,16 @@ async function handleDoctor(): Promise<void> {
   // Check config file
   const configPath = join(workspaceDir, 'config.json');
   if (existsSync(configPath)) {
-    success('Configuration file exists');
+    if (isValidConfig(configPath)) {
+      success('Configuration file is valid');
+    } else {
+      error(
+        'Configuration file is invalid. Check .reachcraft/config.json or restore a valid backup.'
+      );
+      issues++;
+    }
   } else if (existsSync(workspaceDir)) {
-    warn('Configuration file missing. Run `reachcraft init` to re-initialise.');
+    warn('Configuration file missing. Restore .reachcraft/config.json from a valid backup.');
     issues++;
   }
 
@@ -59,7 +90,6 @@ async function handleDoctor(): Promise<void> {
 
     // Check permissions on Unix
     try {
-      const { statSync } = await import('node:fs');
       const stats = statSync(envPath);
       const mode = stats.mode & 0o777;
       if (mode <= 0o600) {
@@ -92,5 +122,6 @@ async function handleDoctor(): Promise<void> {
     success('All checks passed. ReachCraft is ready to use.');
   } else {
     warn(`${issues} issue${issues === 1 ? '' : 's'} found. See above for details.`);
+    process.exitCode = 1;
   }
 }
